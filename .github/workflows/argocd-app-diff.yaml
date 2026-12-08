@@ -9,6 +9,7 @@ on:
       - argo-cd/apps/**
       - argo-cd/extras/**
       - argo-cd/helm_values/**
+      - charts/**
 
 permissions:
   contents: read
