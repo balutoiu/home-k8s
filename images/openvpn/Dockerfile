@@ -1,4 +1,4 @@
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 # renovate: datasource=repology depName=alpine_3_24/openvpn versioning=loose
 ENV OPENVPN_VERSION="2.7.10-r0"
