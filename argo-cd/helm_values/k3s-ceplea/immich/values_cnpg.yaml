@@ -56,7 +56,7 @@ databases:
       - name: earthdistance
 
 # Continuous WAL archive plus a daily base backup to the horizon Garage,
-# reached through node-proxy-ceplea (CoreDNS answers *.hrz locally).
+# reached through public DNS and traefik-internal's VIP across the UniFi SD-WAN.
 backups:
   enabled: true
   method: plugin
