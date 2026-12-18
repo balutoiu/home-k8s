@@ -5,9 +5,9 @@ metadata:
   name: forwardauth-authelia
 spec:
   forwardAuth:
-    # Authelia runs on horizon, in k8s-gitops. Through Cloudflare, every
-    # subrequest arrives from Ceplea's WAN IP, so its route rule for
-    # /api/authz/ skips the rate limit.
+    # Authelia on Horizon, through Cloudflare. Its HTTPRoute's /api/authz/ rule
+    # skips the rate limit, as k8s-gitops's
+    # argo-cd/extras/horizon/identity-authelia/http-route.yaml says.
     address: https://auth.balutoiu.com/api/authz/forward-auth
     maxResponseBodySize: 2097152
     trustForwardHeader: true
