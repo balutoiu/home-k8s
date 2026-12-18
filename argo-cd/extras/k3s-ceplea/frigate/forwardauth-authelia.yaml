@@ -5,7 +5,8 @@ metadata:
   name: forwardauth-authelia
 spec:
   forwardAuth:
-    address: http://authelia.authelia.svc.cluster.local/api/authz/forward-auth
+    # Authelia on Horizon via Cloudflare; its HTTPRoute exempts /api/authz/ from the rate limit.
+    address: https://auth.balutoiu.com/api/authz/forward-auth
     maxResponseBodySize: 2097152
     trustForwardHeader: true
     authResponseHeaders:
