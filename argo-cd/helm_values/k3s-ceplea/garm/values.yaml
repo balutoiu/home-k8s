@@ -61,7 +61,7 @@ controllers:
         image:
           repository: alpine/curl
           pullPolicy: IfNotPresent
-          tag: 8.23.0
+          tag: 8.24.0
         envFrom:
           - secretRef:
               name: garm-secrets
