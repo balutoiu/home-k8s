@@ -1,9 +1,5 @@
 monitoring:
   podMonitorEnabled: true
-  grafanaDashboard:
-    create: true
-    annotations:
-      grafana_dashboards_folder: CloudNativePG
 
 resources:
   requests:
