@@ -47,9 +47,9 @@ controllers:
         resources:
           requests:
             cpu: 3000m
-            memory: 10Gi
+            memory: 5Gi
           limits:
-            memory: 10Gi
+            memory: 8Gi
 
   # NOTE: A second, compositor-only Frigate. It pulls the Tapo sub-streams
   # (stream2) of the Camere_Tati cameras and only produces a Birdseye restream

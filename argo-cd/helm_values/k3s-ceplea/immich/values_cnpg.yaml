@@ -19,7 +19,7 @@ cluster:
   resources:
     requests:
       cpu: 25m
-      memory: 2Gi
+      memory: 1Gi
     limits:
       memory: 2Gi
   storage:
