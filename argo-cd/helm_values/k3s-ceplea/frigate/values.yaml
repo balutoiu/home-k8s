@@ -620,7 +620,7 @@ persistence:
 
   database:
     type: hostPath
-    hostPath: /storage/ssd-nvme-raid0/pvc-shared/frigate
+    hostPath: /storage/pvc-shared/frigate
     advancedMounts:
       frigate:
         init-config:

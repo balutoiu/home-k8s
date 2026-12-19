@@ -45,11 +45,11 @@ service:
 persistence:
   config:
     type: hostPath
-    hostPath: /storage/ssd-nvme-raid0/pvc-shared/plex
+    hostPath: /storage/pvc-shared/plex
     globalMounts:
       - path: /config
   storage:
     type: hostPath
-    hostPath: /storage/ssd-nvme-raid0/downloads
+    hostPath: /storage/downloads
     globalMounts:
       - path: /storage
