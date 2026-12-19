@@ -181,6 +181,17 @@ service:
       camera4:
         protocol: TCP
         port: 5544
+  # SSH to the Floresti Pi, through the cameras' tunnel. A Service of its own, so
+  # the LAN doesn't get the camera ports.
+  fl-pi-ssh:
+    controller: wg-proxy
+    type: LoadBalancer
+    annotations:
+      metallb.io/loadBalancerIPs: 10.119.20.16
+    ports:
+      ssh:
+        protocol: TCP
+        port: 2201
 
 route:
   frigate:
@@ -579,6 +590,11 @@ configMaps:
         - remote_ip: 192.168.99.2
           remote_port: 5544
           local_port: 5544
+          protocol: tcp
+
+        - remote_ip: 192.168.99.2
+          remote_port: 22
+          local_port: 2201
           protocol: tcp
 
 persistence:
