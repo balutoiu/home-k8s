@@ -23,10 +23,7 @@ controllers:
             CepleaWGProxy,\
             AlinPIUK,\
             AlinUX7UK,\
-            BogdanPhone,\
-            IonyMBA,\
-            IonyTekMBP,\
-            IonyPhone"
+            BogdanPhone"
           ALLOWEDIPS: 0.0.0.0/0
           PERSISTENTKEEPALIVE_PEERS: all
           LOG_CONFS: "false"
