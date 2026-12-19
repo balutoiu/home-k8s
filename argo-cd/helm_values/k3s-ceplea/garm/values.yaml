@@ -304,7 +304,7 @@ configMaps:
                     cpu: 25m
                     memory: 256Mi
                   limits:
-                    memory: 4Gi
+                    memory: 2Gi
                 volumeMounts:
                   - name: dind-sock
                     mountPath: /var/run
@@ -323,10 +323,10 @@ configMaps:
           garm:
             requests:
               cpu: 25m
-              memory: 512Mi
+              memory: 256Mi
             # golangci-lint on pi-platform's orchestrator holds 1.7Gi and thrashed for minutes under a 2Gi limit.
             limits:
-              memory: 8Gi
+              memory: 2Gi
 
 route:
   garm:
