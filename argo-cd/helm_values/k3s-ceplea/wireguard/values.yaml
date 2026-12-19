@@ -20,7 +20,6 @@ controllers:
           PEERS: "\
             HomeFLPI,\
             CepleaFrigate,\
-            CepleaWGProxy,\
             AlinPIUK,\
             AlinUX7UK,\
             BogdanPhone"
