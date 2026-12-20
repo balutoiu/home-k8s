@@ -12,7 +12,7 @@ spec:
       repoURL: ghcr.io/immich-app/immich-charts
       targetRevision: 0.13.4
       helm:
-        # Helm 4.3.3 refuses this chart's remote schema $ref; drop once immich-app/immich-charts#428 is fixed (balutoiu/home#10).
+        # Helm 4.3.3 refuses this chart's remote schema $ref; drop once immich-app/immich-charts#428 is fixed (https://git.internal.balutoiu.com/balutoiu/home/issues/10).
         skipSchemaValidation: true
         valueFiles:
           - $values/argo-cd/helm_values/k3s-ceplea/immich/values.yaml
