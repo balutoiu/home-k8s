@@ -4,7 +4,7 @@
 
 FROM docker.io/gitea/runner:6.2.1 AS runner
 
-FROM docker.io/library/node:24.24.0-slim AS node
+FROM docker.io/library/node:26.15.1-slim AS node
 
 FROM docker.io/library/docker:29.10.2-cli AS docker
 
