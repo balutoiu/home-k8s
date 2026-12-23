@@ -10,7 +10,7 @@ FROM docker.io/library/docker:29.10.2-cli AS docker
 
 FROM docker.io/library/ubuntu:26.04
 
-# Jobs get the same build tools as in garm-k8s-runner, so that they don't depend on Ubuntu's mirrors.
+# Jobs get the same build tools as in garm-github-k8s-runner, so that they don't depend on Ubuntu's mirrors.
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         ca-certificates curl gcc git jq libc6-dev make openssh-client sudo unzip xz-utils zstd \
