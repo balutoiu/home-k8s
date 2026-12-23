@@ -1,12 +1,12 @@
-name: GARM K8s Runner
+name: GARM Gitea K8s Runner
 
 on:
   push:
     branches:
       - main
     paths:
-      - .github/workflows/garm-k8s-runner.yaml
-      - images/garm-k8s-runner/**
+      - .github/workflows/garm-gitea-k8s-runner.yaml
+      - images/garm-gitea-k8s-runner/**
 
 jobs:
   container-image-tag:
@@ -17,16 +17,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set garm-k8s-runner image tag
+      - name: Set garm-gitea-k8s-runner image tag
         id: set-image-tag
         shell: bash
         run: |
           set -eo pipefail
 
-          RUNNER_VERSION=$(cat ./images/garm-k8s-runner/Dockerfile | grep -E "FROM.+ghcr.io/actions/actions-runner" | cut -d ':' -f2)
+          RUNNER_VERSION=$(sed -nE 's#^FROM docker.io/gitea/runner:([^ ]+) AS runner$#\1#p' images/garm-gitea-k8s-runner/Dockerfile)
+          [[ -n $RUNNER_VERSION ]]
           GIT_SHA="${GITHUB_SHA::7}"
 
-          echo "image_tag=${RUNNER_VERSION}-${GIT_SHA}" >> $GITHUB_OUTPUT
+          echo "image_tag=${RUNNER_VERSION}-${GIT_SHA}" >> "$GITHUB_OUTPUT"
 
   container-image:
     uses: balutoiu/gha-utils/.github/workflows/docker-buildx.yaml@main
@@ -35,8 +36,8 @@ jobs:
       packages: write
     needs: container-image-tag
     with:
-      image_name: garm-k8s-runner
+      image_name: garm-gitea-k8s-runner
       image_tag: ${{ needs.container-image-tag.outputs.image_tag }}
-      context: ./images/garm-k8s-runner
+      context: ./images/garm-gitea-k8s-runner
       platforms: linux/amd64
     secrets: inherit
