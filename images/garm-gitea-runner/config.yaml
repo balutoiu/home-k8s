@@ -1,0 +1,11 @@
+# gitea-runner's settings. `gitea-runner config generate` prints every option with its default.
+runner:
+  file: /runner/.runner
+  # The image's own Node, so that no job waits for a download.
+  node_download: false
+host:
+  # The Docker sidecar sees /runner at the same path, so docker run -v finds a job's files.
+  workdir_parent: /runner/_work
+cache:
+  # A runner's cache would end with its one job, and saving it takes time.
+  enabled: false
